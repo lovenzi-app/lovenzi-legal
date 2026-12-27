@@ -27,8 +27,8 @@
       title = 'This link is no longer valid';
       text = 'It may have expired or already been used. Open the Lovenzi app and try to sign in.';
     } else if (data.get('type') === 'recovery') {
-      title = 'Password reset';
-      text = 'We cannot change your password from this link. Please write to us.';
+      location.replace('reset-password.html' + location.hash);
+      return;
     }
     if (title) {
       document.getElementById('title').textContent = title;
