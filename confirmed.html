@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lovenzi – Email confirmation</title>
+  <style>
+    body{margin:0;background:#F1F5FB;font-family:Inter,Arial,Helvetica,sans-serif;color:#0F1B2D;line-height:1.6}
+    main{max-width:720px;margin:0 auto;padding:64px 20px;text-align:center}
+    h1{font-size:28px;margin:0 0 12px;color:#2563EB}
+    p{margin:0 0 8px}
+    a{color:#2563EB}
+  </style>
+</head>
+<body>
+<main>
+  <h1 id="title">Email confirmed</h1>
+  <p id="text">You can now open the Lovenzi app and sign in.</p>
+  <p>Need help? <a href="mailto:soporte@lovenzi.com">soporte@lovenzi.com</a></p>
+</main>
+<script>
+  (function () {
+    var data = new URLSearchParams(location.hash.slice(1) || location.search.slice(1));
+    var title = '', text = '';
+    if (data.get('error') || data.get('error_code')) {
+      title = 'This link is no longer valid';
+      text = 'It may have expired or already been used. Open the Lovenzi app and try to sign in.';
+    } else if (data.get('type') === 'recovery') {
+      title = 'Password reset';
+      text = 'We cannot change your password from this link. Please write to us.';
+    }
+    if (title) {
+      document.getElementById('title').textContent = title;
+      document.getElementById('text').textContent = text;
+    }
+    // El enlace puede traer datos de sesión en la dirección: se quitan.
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  })();
+</script>
+</body>
+</html>
